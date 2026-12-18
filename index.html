@@ -143,22 +143,28 @@ dialog::backdrop{background:rgba(8,10,25,.82)}
 </style>
 </head>
 <body>
+<style>
+.lang{min-height:36px;min-width:52px;padding:4px 12px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font-weight:700;font-size:14px}
+.lang:hover{background:#fff;color:var(--blue)}
+.edlang{font-size:14px;font-weight:700;color:var(--blue)}
+</style>
 
-<div class="cfg" id="cfgWarn" hidden><div class="w">Сайт ещё не подключён к Supabase: впишите SUPABASE_URL и SUPABASE_ANON_KEY в начале файла index.html (см. ИНСТРУКЦИЯ.md).</div></div>
+<div class="cfg" id="cfgWarn" hidden><div class="w" data-t="cfg"></div></div>
 
 <nav><div class="w">
   <a class="logo" href="#top" id="navName">Давид</a>
-  <a class="l" href="#about">О себе</a><a class="l" href="#exp">Опыт</a><a class="l" href="#int">Интересы</a><a class="l" href="#gallery">Галерея</a>
-  <div class="own" id="ownBar" hidden><span class="tag">Режим владельца</span><button class="btn" id="editBtn" type="button">Изменить профиль</button><button class="btn" id="logoutBtn" type="button">Выйти</button></div>
+  <a class="l" href="#about" data-t="navAbout"></a><a class="l" href="#exp" data-t="navExp"></a><a class="l" href="#int" data-t="navInt"></a><a class="l" href="#gallery" data-t="navGal"></a>
+  <div class="own" id="ownBar" hidden><span class="tag" data-t="ownerMode"></span><button class="btn" id="editBtn" type="button" data-t="editProfile"></button><button class="btn" id="logoutBtn" type="button" data-t="logout"></button></div>
+  <button class="lang" id="langBtn" type="button"></button>
 </div></nav>
 
 <header class="hero" id="top"><div class="w">
   <div>
-    <h1 id="hName">Давид</h1>
-    <p class="t" id="hTag">Фотограф-любитель, путешественник и веб-разработчик</p>
-    <div class="cta"><a class="btn f" href="#gallery">Смотреть галерею</a><a class="btn" href="#about">Обо мне</a></div>
+    <h1 id="hName"></h1>
+    <p class="t" id="hTag"></p>
+    <div class="cta"><a class="btn f" href="#gallery" data-t="ctaGal"></a><a class="btn" href="#about" data-t="ctaAbout"></a></div>
   </div>
-  <svg viewBox="0 0 520 430" role="img" aria-label="Иллюстрация: солнце над горами в рамке видоискателя">
+  <svg viewBox="0 0 520 430" role="img" data-ta="heroImg">
     <circle cx="330" cy="170" r="104" fill="#ffd84d"/>
     <path d="M0 430V300l90-80 70 52 110-120 120 118 60-46 70 60v146z" fill="#ff5b45"/>
     <path d="M0 430v-70l120-70 90 58 120-82 190 110v54z" fill="#0f1fa8"/>
@@ -171,78 +177,82 @@ dialog::backdrop{background:rgba(8,10,25,.82)}
 
 <section class="sec about" id="about"><div class="w">
   <div>
-    <h2>О себе</h2>
+    <h2 data-t="navAbout"></h2>
     <div id="bio"></div>
-    <p class="note" id="sampleNote">Текст профиля — пример. Владелец может заменить его кнопкой «Изменить профиль».</p>
+    <p class="note" id="sampleNote" data-t="sample"></p>
   </div>
-  <div class="stats" aria-label="Галерея в цифрах">
-    <div><b id="sP">0</b><span>фото</span></div>
-    <div><b id="sL">0</b><span>лайков</span></div>
-    <div><b id="sC">0</b><span>комментариев</span></div>
+  <div class="stats" data-ta="statsLbl">
+    <div><b id="sP">0</b><span data-t="stPhotos"></span></div>
+    <div><b id="sL">0</b><span data-t="stLikes"></span></div>
+    <div><b id="sC">0</b><span data-t="stComments"></span></div>
   </div>
 </div></section>
 
-<section class="sec exp" id="exp"><div class="w"><h2>Опыт</h2><ol class="tl" id="tl"></ol></div></section>
+<section class="sec exp" id="exp"><div class="w"><h2 data-t="navExp"></h2><ol class="tl" id="tl"></ol></div></section>
 
-<section class="sec" id="int"><div class="w"><h2>Интересы</h2><div class="chips" id="chips"></div></div></section>
+<section class="sec" id="int"><div class="w"><h2 data-t="navInt"></h2><div class="chips" id="chips"></div></div></section>
 
 <section class="sec gal" id="gallery"><div class="w">
-  <div class="ghead"><h2>Фотогалерея</h2><p class="note">Нажмите на фото, чтобы открыть его и прочитать комментарии.</p></div>
+  <div class="ghead"><h2 data-t="galTitle"></h2><p class="note" data-t="galHint"></p></div>
   <form class="up" id="up" hidden>
-    <label class="pick" for="file"><span id="pickTxt">Выбрать фото или перетащить сюда</span></label>
+    <label class="pick" for="file"><span id="pickTxt"></span></label>
     <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
-    <input type="text" id="cap" placeholder="Подпись (необязательно)" maxlength="140">
-    <button class="btn f" id="upBtn" type="submit">Загрузить</button>
-    <p class="note" id="upMsg">Видно только владельцу. Большие снимки уменьшаются до 2000 px перед загрузкой.</p>
+    <div style="display:grid;gap:8px">
+      <input type="text" id="cap" data-tp="capRu" maxlength="140">
+      <input type="text" id="capEn" data-tp="capEn" maxlength="140">
+    </div>
+    <button class="btn f" id="upBtn" type="submit" data-t="upload"></button>
+    <p class="note" id="upMsg" data-t="upHint"></p>
   </form>
   <p class="note" id="gStat"></p>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<footer><div class="w"><b id="fName">Давид</b><span>© <span id="yr"></span> · <a href="#top">Наверх</a> · <button class="lnk" id="loginLink" type="button">Вход для владельца</button></span></div></footer>
+<footer><div class="w"><b id="fName"></b><span>© <span id="yr"></span> · <a href="#top" data-t="toTop"></a> · <button class="lnk" id="loginLink" type="button" data-t="ownerLogin"></button></span></div></footer>
 
-<dialog id="box" aria-label="Фотография">
+<dialog id="box" data-ta="photo">
   <div class="box">
-    <div class="pic"><img id="bImg" alt=""><button class="nv p" id="bPrev" type="button" aria-label="Предыдущее фото">‹</button><button class="nv n" id="bNext" type="button" aria-label="Следующее фото">›</button></div>
+    <div class="pic"><img id="bImg" alt=""><button class="nv p" id="bPrev" type="button" data-ta="prev">‹</button><button class="nv n" id="bNext" type="button" data-ta="next">›</button></div>
     <div class="side">
-      <div class="top"><h3 id="bCap"></h3><button class="x" id="bClose" type="button" aria-label="Закрыть">×</button></div>
+      <div class="top"><h3 id="bCap"></h3><button class="x" id="bClose" type="button" data-ta="close">×</button></div>
       <div class="row" id="bAct"></div>
       <ul class="clist" id="bList"></ul>
       <form class="cform" id="cForm">
-        <input id="cName" maxlength="40" placeholder="Ваше имя" autocomplete="nickname">
-        <textarea id="cText" rows="3" maxlength="1000" placeholder="Ваш комментарий…"></textarea>
-        <button class="btn f" type="submit">Отправить</button>
+        <input id="cName" maxlength="40" data-tp="yourName" autocomplete="nickname">
+        <textarea id="cText" rows="3" maxlength="1000" data-tp="yourComment"></textarea>
+        <button class="btn f" type="submit" data-t="send"></button>
         <p class="note" id="cNote"></p>
       </form>
     </div>
   </div>
 </dialog>
 
-<dialog id="edDlg" aria-label="Редактирование профиля">
+<dialog id="edDlg" data-ta="editProfile">
   <form class="ed" id="edForm">
-    <h3>Профиль</h3>
-    <label>Имя<input id="eName" maxlength="60"></label>
-    <label>Коротко о себе<input id="eTag" maxlength="140"></label>
-    <label>Биография (абзацы через пустую строку)<textarea id="eBio" rows="6"></textarea></label>
-    <label>Опыт — по строке на место: годы | должность | компания | описание<textarea id="eExp" rows="6"></textarea></label>
-    <label>Интересы через запятую<input id="eInt"></label>
+    <h3 data-t="profile"></h3>
+    <p class="edlang" id="edLang"></p>
+    <label><span data-t="fName"></span><input id="eName" maxlength="60"></label>
+    <label><span data-t="fTag"></span><input id="eTag" maxlength="140"></label>
+    <label><span data-t="fBio"></span><textarea id="eBio" rows="6"></textarea></label>
+    <label><span data-t="fExp"></span><textarea id="eExp" rows="6"></textarea></label>
+    <label><span data-t="fInt"></span><input id="eInt"></label>
     <p class="note" id="edMsg"></p>
-    <div class="row"><button class="btn f" type="submit">Сохранить</button><button class="btn" type="button" id="edCancel">Отмена</button></div>
+    <div class="row"><button class="btn f" type="submit" data-t="save"></button><button class="btn" type="button" id="edCancel" data-t="cancel"></button></div>
   </form>
 </dialog>
 
-<dialog id="loginDlg" aria-label="Вход для владельца">
+<dialog id="loginDlg" data-ta="ownerLogin">
   <form class="ed" id="loginForm">
-    <h3>Вход для владельца</h3>
-    <label>Эл. почта<input id="oEmail" type="email" autocomplete="username" required></label>
-    <label>Пароль<input id="oPass" type="password" autocomplete="current-password" required></label>
+    <h3 data-t="ownerLogin"></h3>
+    <label><span data-t="email"></span><input id="oEmail" type="email" autocomplete="username" required></label>
+    <label><span data-t="password"></span><input id="oPass" type="password" autocomplete="current-password" required></label>
     <p class="note" id="loginMsg"></p>
-    <div class="row"><button class="btn f" type="submit">Войти</button><button class="btn" type="button" id="loginCancel">Отмена</button></div>
+    <div class="row"><button class="btn f" type="submit" data-t="signIn"></button><button class="btn" type="button" id="loginCancel" data-t="cancel"></button></div>
   </form>
 </dialog>
 
-<dialog id="askDlg" aria-label="Подтверждение">
-  <div class="ask"><p id="askTxt"></p><div class="row"><button class="btn f" id="askYes" type="button">Удалить</button><button class="btn" id="askNo" type="button">Отмена</button></div></div>
+<dialog id="askDlg" data-ta="confirm">
+  <div class="ask"><p id="askTxt"></p><div class="row"><button class="btn f" id="askYes" type="button" data-t="delete"></button><button class="btn" id="askNo" type="button" data-t="cancel"></button></div></div>
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -252,48 +262,121 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2.2 7.4 2.2c1.8 0 3.5.8 4.6 2.1 1.1-1.3 2.8-2.1 4.6-2.1 3 0 5.4 2.3 5.4 5.4 0 3.8-3.4 6.9-8.6 11.6z"/></svg>';
 const BUB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';
-const DEF={
-  name:'Давид',
-  tag:'Фотограф-любитель, путешественник и веб-разработчик',
-  bio:'Я делаю сайты и приложения, а в свободное время снимаю города, горы и людей. Люблю, когда технология помогает рассказать историю — простую и честную.\n\nЗдесь собраны мой путь, то, чем я увлекаюсь, и фотографии из поездок. Ставьте лайки и пишите, что думаете, — мне правда интересно.',
-  exp:[
-    {y:'2022 — сейчас',r:'Ведущий веб-разработчик',o:'Студия «Северный свет»',n:'Руковожу фронтендом, проектирую интерфейсы и наставляю младших разработчиков.'},
-    {y:'2019 — 2022',r:'Фронтенд-разработчик',o:'Онлайн-магазин «Полка»',n:'Перезапустил каталог и ускорил загрузку страниц в два раза.'},
-    {y:'2017 — 2019',r:'Веб-дизайнер',o:'Фриланс',n:'Сайты для кафе, фотографов и небольших брендов.'},
-    {y:'2013 — 2017',r:'Бакалавр, прикладная информатика',o:'Университет',n:''}
-  ],
-  interests:['Фотография','Горы и походы','Веб-разработка','Кофе','Джаз','Книги о дизайне']
+
+/* ---------- Тексты интерфейса / Interface strings ---------- */
+const T={
+ru:{cfg:'Сайт ещё не подключён к Supabase: впишите SUPABASE_URL и SUPABASE_ANON_KEY в начале файла index.html (см. ИНСТРУКЦИЯ.md).',
+ navAbout:'О себе',navExp:'Опыт',navInt:'Интересы',navGal:'Галерея',ownerMode:'Режим владельца',editProfile:'Изменить профиль',logout:'Выйти',
+ ctaGal:'Смотреть галерею',ctaAbout:'Обо мне',heroImg:'Иллюстрация: солнце над горами в рамке видоискателя',
+ sample:'Текст профиля — пример. Владелец может заменить его кнопкой «Изменить профиль».',statsLbl:'Галерея в цифрах',stPhotos:'фото',stLikes:'лайков',stComments:'комментариев',
+ galTitle:'Фотогалерея',galHint:'Нажмите на фото, чтобы открыть его и прочитать комментарии.',pick:'Выбрать фото или перетащить сюда',picked:'Выбрано: {n}',
+ capRu:'Подпись по-русски (необязательно)',capEn:'Подпись по-английски (необязательно)',upload:'Загрузить',upHint:'Видно только владельцу. Большие снимки уменьшаются до 2000 px перед загрузкой.',
+ toTop:'Наверх',ownerLogin:'Вход для владельца',photo:'Фотография',prev:'Предыдущее фото',next:'Следующее фото',close:'Закрыть',
+ yourName:'Ваше имя',yourComment:'Ваш комментарий…',send:'Отправить',profile:'Профиль',fName:'Имя',fTag:'Коротко о себе',fBio:'Биография (абзацы через пустую строку)',
+ fExp:'Опыт — по строке на место: годы | должность | компания | описание',fInt:'Интересы через запятую',save:'Сохранить',cancel:'Отмена',email:'Эл. почта',password:'Пароль',signIn:'Войти',
+ confirm:'Подтверждение',delete:'Удалить',edLang:'Вы редактируете русскую версию. Английскую — переключите сайт на EN.',
+ openPhoto:'Открыть фото',delPhoto:'Удалить фото',like:'Нравится',comments:'Комментарии',noCaption:'Без подписи',photoAlt:'Фото',
+ empty:'Фотографии скоро появятся.',emptyOwner:'Здесь пока пусто — загрузите первые фото выше.',of:'{a} из {b}',you:'вы',delC:'удалить',
+ noComments:'Комментариев пока нет — будьте первым.',needName:'Укажите имя.',sendFail:'Не удалось отправить комментарий.',likeFail:'Не удалось сохранить лайк.',
+ delCFail:'Не удалось удалить комментарий.',askDel:'Удалить это фото? Лайки и комментарии к нему тоже исчезнут.',delFail:'Не удалось удалить фото: ',
+ loadFail:'Не удалось загрузить галерею: ',loading:'Загружаем галерею…',notCfg:'Галерея заработает после подключения к Supabase.',guestFail:'Не удалось войти как гость: ',
+ badLogin:'Неверная почта или пароль.',ownerOnly:'Загружать фото может только владелец.',chooseFirst:'Сначала выберите фото.',uploading:'Загружаем {a} из {b}…',
+ upDone:'Готово: загружено {a}',upFailN:', не удалось {b}',saveFail:'Не удалось сохранить: ',siteTitle:'{n} — личный сайт',noName:'Без имени',
+ likes:n=>n%10===1&&n%100!==11?'лайк':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'лайка':'лайков'),locale:'ru-RU'},
+en:{cfg:'The site is not connected to Supabase yet: fill in SUPABASE_URL and SUPABASE_ANON_KEY at the top of index.html (see ИНСТРУКЦИЯ.md).',
+ navAbout:'About',navExp:'Experience',navInt:'Interests',navGal:'Gallery',ownerMode:'Owner mode',editProfile:'Edit profile',logout:'Sign out',
+ ctaGal:'View gallery',ctaAbout:'About me',heroImg:'Illustration: the sun over mountains in a viewfinder frame',
+ sample:'This profile text is a sample. The owner can replace it with “Edit profile”.',statsLbl:'Gallery in numbers',stPhotos:'photos',stLikes:'likes',stComments:'comments',
+ galTitle:'Photo gallery',galHint:'Click a photo to open it and read the comments.',pick:'Choose photos or drop them here',picked:'Selected: {n}',
+ capRu:'Caption in Russian (optional)',capEn:'Caption in English (optional)',upload:'Upload',upHint:'Visible only to the owner. Large images are resized to 2000 px before upload.',
+ toTop:'Back to top',ownerLogin:'Owner sign-in',photo:'Photo',prev:'Previous photo',next:'Next photo',close:'Close',
+ yourName:'Your name',yourComment:'Your comment…',send:'Send',profile:'Profile',fName:'Name',fTag:'Short intro',fBio:'Bio (separate paragraphs with a blank line)',
+ fExp:'Experience — one line per role: years | position | company | description',fInt:'Interests, comma-separated',save:'Save',cancel:'Cancel',email:'Email',password:'Password',signIn:'Sign in',
+ confirm:'Confirmation',delete:'Delete',edLang:'You are editing the English version. Switch the site to RU to edit the Russian one.',
+ openPhoto:'Open photo',delPhoto:'Delete photo',like:'Like',comments:'Comments',noCaption:'Untitled',photoAlt:'Photo',
+ empty:'Photos are coming soon.',emptyOwner:'Nothing here yet — upload your first photos above.',of:'{a} of {b}',you:'you',delC:'delete',
+ noComments:'No comments yet — be the first.',needName:'Please enter your name.',sendFail:'Could not send the comment.',likeFail:'Could not save the like.',
+ delCFail:'Could not delete the comment.',askDel:'Delete this photo? Its likes and comments will be removed too.',delFail:'Could not delete the photo: ',
+ loadFail:'Could not load the gallery: ',loading:'Loading the gallery…',notCfg:'The gallery will work once Supabase is connected.',guestFail:'Could not sign in as a guest: ',
+ badLogin:'Wrong email or password.',ownerOnly:'Only the owner can upload photos.',chooseFirst:'Choose photos first.',uploading:'Uploading {a} of {b}…',
+ upDone:'Done: {a} uploaded',upFailN:', {b} failed',saveFail:'Could not save: ',siteTitle:'{n} — personal website',noName:'No name',
+ likes:n=>n===1?'like':'likes',locale:'en-US'}
 };
-let P=DEF,photos=[],likes=[],comments=[],me=null,admin=false,sb=null,cur=-1,busy=false;
-const say=t=>{$('#gStat').textContent=t};
+
+/* ---------- Пример профиля / Sample profile ---------- */
+const DEF={
+ru:{name:'Давид',tag:'Фотограф-любитель, путешественник и веб-разработчик',
+ bio:'Я делаю сайты и приложения, а в свободное время снимаю города, горы и людей. Люблю, когда технология помогает рассказать историю — простую и честную.\n\nЗдесь собраны мой путь, то, чем я увлекаюсь, и фотографии из поездок. Ставьте лайки и пишите, что думаете, — мне правда интересно.',
+ exp:[{y:'2022 — сейчас',r:'Ведущий веб-разработчик',o:'Студия «Северный свет»',n:'Руковожу фронтендом, проектирую интерфейсы и наставляю младших разработчиков.'},
+  {y:'2019 — 2022',r:'Фронтенд-разработчик',o:'Онлайн-магазин «Полка»',n:'Перезапустил каталог и ускорил загрузку страниц в два раза.'},
+  {y:'2017 — 2019',r:'Веб-дизайнер',o:'Фриланс',n:'Сайты для кафе, фотографов и небольших брендов.'},
+  {y:'2013 — 2017',r:'Бакалавр, прикладная информатика',o:'Университет',n:''}],
+ interests:['Фотография','Горы и походы','Веб-разработка','Кофе','Джаз','Книги о дизайне']},
+en:{name:'David',tag:'Amateur photographer, traveller and web developer',
+ bio:'I build websites and apps, and in my free time I photograph cities, mountains and people. I love it when technology helps tell a story — a simple and honest one.\n\nHere you will find my path, the things I am into, and photos from my trips. Leave a like and tell me what you think — I genuinely want to know.',
+ exp:[{y:'2022 — present',r:'Lead Web Developer',o:'Northern Light Studio',n:'I lead the front end, design interfaces and mentor junior developers.'},
+  {y:'2019 — 2022',r:'Front-end Developer',o:'Polka online store',n:'Relaunched the catalogue and made pages load twice as fast.'},
+  {y:'2017 — 2019',r:'Web Designer',o:'Freelance',n:'Websites for cafés, photographers and small brands.'},
+  {y:'2013 — 2017',r:'BSc, Applied Computer Science',o:'University',n:''}],
+ interests:['Photography','Mountains and hiking','Web development','Coffee','Jazz','Design books']}
+};
+
+let lang=(()=>{try{const s=localStorage.getItem('lang');if(s==='ru'||s==='en')return s}catch(e){}return /^ru|^uk|^be|^kk/i.test(navigator.language||'')?'ru':'en'})();
+const t=(k,v={})=>{let s=T[lang][k]??T.ru[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
+
+let PR=null,photos=[],likes=[],comments=[],me=null,admin=false,sb=null,cur=-1,busy=false,files=[];
+const say=k=>{$('#gStat').textContent=k};
 $('#yr').textContent=new Date().getFullYear();
 
+/* профиль на текущем языке: сохранённое, иначе пример */
+function prof(){
+  if(!PR)return DEF[lang];
+  const ru={name:PR.name,tag:PR.tag,bio:PR.bio,exp:PR.exp,interests:PR.interests};
+  const src=lang==='ru'?ru:(PR.en||{});
+  const base=DEF[lang],o={};
+  for(const k of Object.keys(base)){const v=src[k];o[k]=(Array.isArray(v)?v.length:v)?v:base[k]}
+  return o;
+}
+function hasSaved(){if(!PR)return false;const s=lang==='ru'?PR:(PR.en||{});return !!(s.name||s.bio)}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  $('#langBtn').textContent=lang==='ru'?'EN':'RU';
+  $('#langBtn').setAttribute('aria-label',lang==='ru'?'Switch to English':'Переключить на русский');
+  $('#pickTxt').textContent=files.length?t('picked',{n:files.length}):t('pick');
+  renderProfile();renderGrid();
+}
+$('#langBtn').onclick=()=>{lang=lang==='ru'?'en':'ru';try{localStorage.setItem('lang',lang)}catch(e){}applyLang()};
+
 function renderProfile(){
-  const n=P.name||'Без имени';
+  const P=prof(),n=P.name||t('noName');
   for(const id of ['hName','navName','fName'])$('#'+id).textContent=n;
   $('#hTag').textContent=P.tag||'';
-  document.title=n+' — личный сайт';
+  document.title=t('siteTitle',{n});
   $('#bio').innerHTML=String(P.bio||'').split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');
   $('#tl').innerHTML=(P.exp||[]).map(e=>`<li><div class="y">${esc(e.y)}</div><div><h3>${esc(e.r)}</h3>${e.o?`<div class="o">${esc(e.o)}</div>`:''}${e.n?`<p>${esc(e.n)}</p>`:''}</div></li>`).join('');
-  $('#chips').innerHTML=(P.interests||[]).map(t=>'<span>'+esc(t)+'</span>').join('');
+  $('#chips').innerHTML=(P.interests||[]).map(x=>'<span>'+esc(x)+'</span>').join('');
+  $('#sampleNote').hidden=hasSaved();
 }
-renderProfile();
 
 const url=p=>sb?sb.storage.from('photos').getPublicUrl(p.path).data.publicUrl:'';
+const capOf=p=>(lang==='en'?(p.caption_en||p.caption):(p.caption||p.caption_en))||'';
 const likeCount=id=>likes.filter(l=>l.photo_id===id).length;
 const comFor=id=>comments.filter(c=>c.photo_id===id);
 const mine=id=>!!me&&likes.some(l=>l.photo_id===id&&l.user_id===me);
-const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
 
 function renderGrid(){
   const g=$('#grid');
   g.innerHTML=photos.length?photos.map((p,i)=>`<figure class="ph">
-    <button class="open" data-i="${i}" type="button" aria-label="Открыть фото"><img src="${esc(url(p))}" alt="${esc(p.caption||'Фото')}" loading="lazy"></button>
-    ${admin?`<button class="del" data-del="${esc(p.id)}" type="button" aria-label="Удалить фото">×</button>`:''}
-    <figcaption><span class="cap">${esc(p.caption)}</span>
-    <button class="act lk${mine(p.id)?' on':''}" data-like="${esc(p.id)}" type="button" aria-pressed="${mine(p.id)}" aria-label="Нравится">${HEART}<span>${likeCount(p.id)}</span></button>
-    <button class="act cm" data-i="${i}" type="button" aria-label="Комментарии">${BUB}<span>${comFor(p.id).length}</span></button></figcaption></figure>`).join('')
-    :`<div class="empty">${admin?'Здесь пока пусто — загрузите первые фото выше.':'Фотографии скоро появятся.'}</div>`;
+    <button class="open" data-i="${i}" type="button" aria-label="${esc(t('openPhoto'))}"><img src="${esc(url(p))}" alt="${esc(capOf(p)||t('photoAlt'))}" loading="lazy"></button>
+    ${admin?`<button class="del" data-del="${esc(p.id)}" type="button" aria-label="${esc(t('delPhoto'))}">×</button>`:''}
+    <figcaption><span class="cap">${esc(capOf(p))}</span>
+    <button class="act lk${mine(p.id)?' on':''}" data-like="${esc(p.id)}" type="button" aria-pressed="${mine(p.id)}" aria-label="${esc(t('like'))}">${HEART}<span>${likeCount(p.id)}</span></button>
+    <button class="act cm" data-i="${i}" type="button" aria-label="${esc(t('comments'))}">${BUB}<span>${comFor(p.id).length}</span></button></figcaption></figure>`).join('')
+    :(sb?`<div class="empty">${esc(admin?t('emptyOwner'):t('empty'))}</div>`:'');
   $('#sP').textContent=photos.length;$('#sL').textContent=likes.length;$('#sC').textContent=comments.length;
   if($('#box').open)renderBox();
 }
@@ -301,21 +384,21 @@ function renderGrid(){
 async function loadAll(){
   if(!sb)return;
   const [ph,lk,cm,pr]=await Promise.all([
-    sb.from('photos').select('id,path,caption,created_at').order('created_at',{ascending:false}),
+    sb.from('photos').select('*').order('created_at',{ascending:false}),
     sb.from('likes').select('photo_id,user_id'),
     sb.from('comments').select('id,photo_id,user_id,author,body,created_at').order('created_at',{ascending:true}),
     sb.from('profile').select('*').eq('id',1).maybeSingle()
   ]);
-  if(ph.error){say('Не удалось загрузить галерею: '+ph.error.message);return}
+  if(ph.error){say(t('loadFail')+ph.error.message);return}
   photos=ph.data||[];likes=lk.data||[];comments=cm.data||[];
-  if(pr.data){P={...DEF,...pr.data};$('#sampleNote').hidden=true;renderProfile()}
-  say('');renderGrid();
+  if(pr.data)PR=pr.data;
+  say('');renderProfile();renderGrid();
 }
 
 async function ensureUser(){
   if(me)return true;
   const {data,error}=await sb.auth.signInAnonymously();
-  if(error){say('Не удалось войти как гость: '+error.message);return false}
+  if(error){say(t('guestFail')+error.message);return false}
   me=data.user?.id||null;return !!me;
 }
 
@@ -324,7 +407,7 @@ async function toggleLike(id){
   try{
     if(!await ensureUser())return;
     const r=mine(id)?await sb.from('likes').delete().eq('photo_id',id).eq('user_id',me):await sb.from('likes').insert({photo_id:id});
-    if(r.error)say('Не удалось сохранить лайк.');
+    if(r.error)say(t('likeFail'));
     await loadAll();
   }finally{busy=false}
 }
@@ -332,11 +415,12 @@ async function toggleLike(id){
 function renderBox(){
   const p=photos[cur];if(!p){$('#box').close();return}
   const img=$('#bImg'),src=url(p);
-  if(img.getAttribute('src')!==src){img.src=src;img.alt=p.caption||'Фото'}
-  $('#bCap').textContent=p.caption||'Без подписи';
+  if(img.getAttribute('src')!==src)img.src=src;
+  img.alt=capOf(p)||t('photoAlt');
+  $('#bCap').textContent=capOf(p)||t('noCaption');
   const n=likeCount(p.id),list=comFor(p.id);
-  $('#bAct').innerHTML=`<button class="act lk${mine(p.id)?' on':''}" data-like="${esc(p.id)}" type="button" aria-pressed="${mine(p.id)}">${HEART}<span>${n} ${plural(n,'лайк','лайка','лайков')}</span></button>${admin?`<button class="act" data-del="${esc(p.id)}" type="button" style="color:var(--red)">Удалить фото</button>`:''}<span class="note">${cur+1} из ${photos.length}</span>`;
-  $('#bList').innerHTML=list.length?list.map(c=>`<li><div class="h"><b>${esc(c.author)}${c.user_id===me?' (вы)':''}</b><span>${esc(new Date(c.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}${(c.user_id===me||admin)?` <button type="button" data-dc="${esc(c.id)}">удалить</button>`:''}</span></div><p>${esc(c.body)}</p></li>`).join(''):'<li class="note" style="background:none;padding:0">Комментариев пока нет — будьте первым.</li>';
+  $('#bAct').innerHTML=`<button class="act lk${mine(p.id)?' on':''}" data-like="${esc(p.id)}" type="button" aria-pressed="${mine(p.id)}">${HEART}<span>${n} ${esc(T[lang].likes(n))}</span></button>${admin?`<button class="act" data-del="${esc(p.id)}" type="button" style="color:var(--red)">${esc(t('delPhoto'))}</button>`:''}<span class="note">${esc(t('of',{a:cur+1,b:photos.length}))}</span>`;
+  $('#bList').innerHTML=list.length?list.map(c=>`<li><div class="h"><b>${esc(c.author)}${c.user_id===me?' ('+esc(t('you'))+')':''}</b><span>${esc(new Date(c.created_at).toLocaleDateString(t('locale'),{day:'numeric',month:'short'}))}${(c.user_id===me||admin)?` <button type="button" data-dc="${esc(c.id)}">${esc(t('delC'))}</button>`:''}</span></div><p>${esc(c.body)}</p></li>`).join(''):`<li class="note" style="background:none;padding:0">${esc(t('noComments'))}</li>`;
   $('#bPrev').hidden=$('#bNext').hidden=photos.length<2;
 }
 function openBox(i){cur=i;renderBox();if(!$('#box').open)$('#box').showModal()}
@@ -347,14 +431,14 @@ $('#cForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const p=photos[cur],name=$('#cName').value.trim(),body=$('#cText').value.trim(),note=$('#cNote');
   if(!p||!sb||busy)return;
-  if(!name){note.textContent='Укажите имя.';$('#cName').focus();return}
+  if(!name){note.textContent=t('needName');$('#cName').focus();return}
   if(!body)return;
   busy=true;note.textContent='';
   try{
     if(!await ensureUser())return;
     try{localStorage.setItem('commentName',name)}catch(e){}
     const {error}=await sb.from('comments').insert({photo_id:p.id,author:name,body:body.slice(0,1000)});
-    if(error){note.textContent='Не удалось отправить комментарий.';return}
+    if(error){note.textContent=t('sendFail');return}
     $('#cText').value='';await loadAll();
   }finally{busy=false}
 });
@@ -362,30 +446,30 @@ $('#cText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.met
 
 async function delComment(id){
   if(!sb||busy)return;busy=true;
-  try{const {error}=await sb.from('comments').delete().eq('id',id);if(error)say('Не удалось удалить комментарий.');await loadAll()}finally{busy=false}
+  try{const {error}=await sb.from('comments').delete().eq('id',id);if(error)say(t('delCFail'));await loadAll()}finally{busy=false}
 }
 
 let askRes=null;
-function ask(t){$('#askTxt').textContent=t;$('#askDlg').showModal();return new Promise(r=>askRes=r)}
+function ask(s){$('#askTxt').textContent=s;$('#askDlg').showModal();return new Promise(r=>askRes=r)}
 $('#askYes').onclick=()=>{$('#askDlg').close();askRes?.(true)};
 $('#askNo').onclick=()=>{$('#askDlg').close();askRes?.(false)};
 $('#askDlg').addEventListener('cancel',()=>askRes?.(false));
 
 async function delPhoto(id){
   const p=photos.find(x=>x.id===id);if(!p||!admin)return;
-  if(!await ask('Удалить это фото? Лайки и комментарии к нему тоже исчезнут.'))return;
+  if(!await ask(t('askDel')))return;
   const {error}=await sb.from('photos').delete().eq('id',id);
-  if(error){say('Не удалось удалить фото: '+error.message);return}
+  if(error){say(t('delFail')+error.message);return}
   await sb.storage.from('photos').remove([p.path]);
   await loadAll();
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.like)toggleLike(t.dataset.like);
-  else if(t.dataset.del)delPhoto(t.dataset.del);
-  else if(t.dataset.dc)delComment(t.dataset.dc);
-  else if(t.dataset.i!==undefined&&t.closest('#grid'))openBox(+t.dataset.i);
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.like)toggleLike(b.dataset.like);
+  else if(b.dataset.del)delPhoto(b.dataset.del);
+  else if(b.dataset.dc)delComment(b.dataset.dc);
+  else if(b.dataset.i!==undefined&&b.closest('#grid'))openBox(+b.dataset.i);
 });
 $('#bClose').onclick=()=>$('#box').close();
 $('#bPrev').onclick=()=>step(-1);$('#bNext').onclick=()=>step(1);
@@ -393,20 +477,19 @@ $('#box').addEventListener('click',e=>{if(e.target===$('#box'))$('#box').close()
 $('#box').addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
 /* --- владелец: вход --- */
-$('#loginLink').onclick=()=>{if(!sb){say('Сайт ещё не подключён к Supabase.');return}$('#loginMsg').textContent='';$('#loginDlg').showModal()};
+$('#loginLink').onclick=()=>{if(!sb){say(t('notCfg'));return}$('#loginMsg').textContent='';$('#loginDlg').showModal()};
 $('#loginCancel').onclick=()=>$('#loginDlg').close();
 $('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const {error}=await sb.auth.signInWithPassword({email:$('#oEmail').value.trim(),password:$('#oPass').value});
   $('#oPass').value='';
-  if(error){$('#loginMsg').textContent='Неверная почта или пароль.';return}
+  if(error){$('#loginMsg').textContent=t('badLogin');return}
   $('#loginDlg').close();
 });
 $('#logoutBtn').onclick=async()=>{await sb.auth.signOut()};
 
 /* --- владелец: загрузка --- */
-let files=[];
-function setFiles(list){files=[...list].filter(f=>/^image\//.test(f.type));$('#pickTxt').textContent=files.length?`Выбрано: ${files.length}`:'Выбрать фото или перетащить сюда'}
+function setFiles(list){files=[...list].filter(f=>/^image\//.test(f.type));$('#pickTxt').textContent=files.length?t('picked',{n:files.length}):t('pick')}
 $('#file').addEventListener('change',e=>setFiles(e.target.files));
 const up=$('#up');
 ['dragenter','dragover'].forEach(k=>up.addEventListener(k,e=>{e.preventDefault();up.classList.add('drag')}));
@@ -425,31 +508,34 @@ async function shrink(f){
 up.addEventListener('submit',async e=>{
   e.preventDefault();
   const msg=$('#upMsg');
-  if(!admin){msg.textContent='Загружать фото может только владелец.';return}
-  if(!files.length){msg.textContent='Сначала выберите фото.';return}
-  const cap=$('#cap').value.trim(),btn=$('#upBtn');btn.disabled=true;
+  if(!admin){msg.textContent=t('ownerOnly');return}
+  if(!files.length){msg.textContent=t('chooseFirst');return}
+  const cap=$('#cap').value.trim(),capEn=$('#capEn').value.trim(),btn=$('#upBtn');btn.disabled=true;
   let done=0,fail=0;
   for(const f of files){
-    msg.textContent=`Загружаем ${done+fail+1} из ${files.length}…`;
+    msg.textContent=t('uploading',{a:done+fail+1,b:files.length});
     try{
       const blob=await shrink(f),type=blob.type||f.type,ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'}[type]||'jpg';
       const path=crypto.randomUUID()+'.'+ext;
       const u=await sb.storage.from('photos').upload(path,blob,{contentType:type,upsert:false});
       if(u.error)throw u.error;
-      const r=await sb.from('photos').insert({path,caption:cap});
+      const row={path,caption:cap};if(capEn)row.caption_en=capEn;
+      const r=await sb.from('photos').insert(row);
       if(r.error){await sb.storage.from('photos').remove([path]);throw r.error}
       done++;
     }catch(er){fail++;console.warn(er)}
   }
-  msg.textContent=`Готово: загружено ${done}${fail?`, не удалось ${fail}`:''}.`;
-  btn.disabled=false;$('#cap').value='';$('#file').value='';setFiles([]);
+  msg.textContent=t('upDone',{a:done})+(fail?t('upFailN',{b:fail}):'')+'.';
+  btn.disabled=false;$('#cap').value='';$('#capEn').value='';$('#file').value='';setFiles([]);
   await loadAll();
 });
 
-/* --- владелец: профиль --- */
+/* --- владелец: профиль (редактируется версия текущего языка) --- */
 $('#editBtn').onclick=()=>{
+  const P=prof();
+  $('#edLang').textContent=t('edLang');
   $('#eName').value=P.name||'';$('#eTag').value=P.tag||'';$('#eBio').value=P.bio||'';
-  $('#eExp').value=(P.exp||[]).map(e=>[e.y,e.r,e.o,e.n].join(' | ')).join('\n');
+  $('#eExp').value=(P.exp||[]).map(x=>[x.y,x.r,x.o,x.n].join(' | ')).join('\n');
   $('#eInt').value=(P.interests||[]).join(', ');$('#edMsg').textContent='';
   $('#edDlg').showModal();
 };
@@ -457,9 +543,12 @@ $('#edCancel').onclick=()=>$('#edDlg').close();
 $('#edForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const exp=$('#eExp').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a.some(Boolean)).map(([y='',r='',o='',n=''])=>({y,r,o,n}));
-  const obj={id:1,name:$('#eName').value.trim(),tag:$('#eTag').value.trim(),bio:$('#eBio').value.trim(),exp,interests:$('#eInt').value.split(',').map(s=>s.trim()).filter(Boolean)};
-  const {error}=await sb.from('profile').upsert(obj);
-  if(error){$('#edMsg').textContent='Не удалось сохранить: '+error.message;return}
+  const v={name:$('#eName').value.trim(),tag:$('#eTag').value.trim(),bio:$('#eBio').value.trim(),exp,interests:$('#eInt').value.split(',').map(s=>s.trim()).filter(Boolean)};
+  const {data:fresh}=await sb.from('profile').select('*').eq('id',1).maybeSingle();
+  const row={id:1,...(fresh||{})};
+  if(lang==='ru')Object.assign(row,v);else row.en=v;
+  const {error}=await sb.from('profile').upsert(row);
+  if(error){$('#edMsg').textContent=t('saveFail')+error.message;return}
   $('#edDlg').close();await loadAll();
 });
 
@@ -467,18 +556,17 @@ $('#edForm').addEventListener('submit',async e=>{
 async function onSession(session){
   me=session?.user?.id||null;
   admin=false;
-  if(session&&!session.user.is_anonymous){
-    const {data}=await sb.rpc('is_owner');admin=data===true;
-  }
+  if(session&&!session.user.is_anonymous){const {data}=await sb.rpc('is_owner');admin=data===true}
   $('#ownBar').hidden=!admin;$('#up').hidden=!admin;$('#loginLink').hidden=admin;
   renderGrid();
 }
 const C=window.SITE_CONFIG||{};
+applyLang();
 if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){
-  $('#cfgWarn').hidden=false;say('Галерея заработает после подключения к Supabase.');renderGrid();
+  $('#cfgWarn').hidden=false;say(t('notCfg'));
 }else{
   sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
-  say('Загружаем галерею…');
+  say(t('loading'));
   sb.auth.onAuthStateChange((_ev,session)=>{setTimeout(()=>onSession(session),0)});
   loadAll();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAll()});
